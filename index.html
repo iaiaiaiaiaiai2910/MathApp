@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>MathApp — тренажёр примеров</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-medium">
+<div id="app">
+
+    <div class="row profile-row">
+        <select id="profileSelect"></select>
+        <button id="newProfileBtn" class="small-btn">+ Профиль</button>
+        <button id="renameProfileBtn" class="small-btn">✎</button>
+    </div>
+
+    <select id="difficultySelect">
+        <option value="0">Лёгкий</option>
+        <option value="1" selected>Средний</option>
+        <option value="2">Сложный</option>
+        <option value="3">Суперсложный</option>
+    </select>
+
+    <select id="durationSelect">
+        <option value="0">Без таймера</option>
+        <option value="30">30 сек</option>
+        <option value="60" selected>60 сек</option>
+        <option value="90">90 сек</option>
+        <option value="120">120 сек</option>
+    </select>
+
+    <label class="checkbox-row">
+        <input type="checkbox" id="learningModeCheckbox">
+        Режим обучения (подсказки)
+    </label>
+
+    <div id="timerText" class="timer-text">Время: 60 сек</div>
+
+    <div id="exampleText" class="example-text">7 + 5 = ?</div>
+
+    <input id="answerInput" class="answer-input" type="text" inputmode="numeric" autocomplete="off" disabled>
+
+    <button id="checkBtn" disabled>Проверить</button>
+    <button id="startBtn">Начать</button>
+    <button id="endRoundBtn" class="hidden">Закончить</button>
+
+    <div id="feedbackText" class="feedback-text"></div>
+
+    <div id="hintContainer" class="hint-container hidden"></div>
+
+    <div id="scoreText" class="score-text">Счёт: 0</div>
+    <div id="highScoreText" class="score-text">Рекорд: 0</div>
+
+    <button id="leaderboardBtn" class="small-btn">🏆 Таблица лидеров</button>
+
+</div>
+
+<div id="fireworksLayer"></div>
+
+<div id="profileModal" class="modal hidden">
+    <div class="modal-box">
+        <h3 id="profileModalTitle">Новый профиль</h3>
+        <div class="modal-label">Имя профиля:</div>
+        <input id="profileNameInput" type="text" autocomplete="off">
+        <div id="profileModalError" class="error-text hidden"></div>
+        <div class="modal-actions">
+            <button id="profileModalCancel" class="secondary-btn">Отмена</button>
+            <button id="profileModalSave">Сохранить</button>
+        </div>
+    </div>
+</div>
+
+<div id="leaderboardModal" class="modal hidden">
+    <div class="modal-box modal-box-wide">
+        <h3>🏆 Таблица лидеров</h3>
+        <table id="leaderboardTable">
+            <thead>
+                <tr>
+                    <th>Игрок</th>
+                    <th class="col-easy">Лёгкий</th>
+                    <th class="col-medium">Средний</th>
+                    <th class="col-hard">Сложный</th>
+                    <th class="col-super">Супер</th>
+                    <th>Лучший</th>
+                </tr>
+            </thead>
+            <tbody id="leaderboardBody"></tbody>
+        </table>
+        <div class="modal-actions">
+            <button id="leaderboardClose">Закрыть</button>
+        </div>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
